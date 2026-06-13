@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="theme-color" content="#080808"/>
+
+<title>Agative — Autonomous AI Design Agent for Solana</title>
+<meta name="description" content="Describe your token. Get a full brand kit, logo, and landing page in minutes — designed by an autonomous AI agent. Built on Solana, powered by Claude."/>
+<link rel="canonical" href="https://agative.xyz/"/>
+
+<!-- Favicons -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"/>
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"/>
+
+<!-- Open Graph -->
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Agative"/>
+<meta property="og:title" content="Agative — Autonomous AI Design Agent for Solana"/>
+<meta property="og:description" content="Describe your token. Get a full brand kit, logo, and landing page in minutes — designed by an autonomous AI agent."/>
+<meta property="og:url" content="https://agative.xyz/"/>
+<meta property="og:image" content="https://agative.xyz/assets/og.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Agative — Your AI design agent for Solana"/>
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@agativexyz"/>
+<meta name="twitter:creator" content="@agativexyz"/>
+<meta name="twitter:title" content="Agative — Autonomous AI Design Agent for Solana"/>
+<meta name="twitter:description" content="Describe your token. Get a full brand kit, logo, and landing page in minutes — designed by an autonomous AI agent."/>
+<meta name="twitter:image" content="https://agative.xyz/assets/og.png"/>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface": "#121414", "surface-dim": "#121414",
+          "surface-container-lowest": "#0c0f0f", "surface-container-low": "#1a1c1c",
+          "surface-container": "#1e2020", "surface-container-high": "#282a2b", "surface-bright": "#37393a",
+          "on-surface": "#e2e2e2", "on-surface-variant": "#b9ccaf",
+          "outline": "#84967c", "outline-variant": "#3b4b35",
+          "primary": "#eaffde", "primary-container": "#00ff00", "primary-fixed-dim": "#02e600",
+          "on-primary-container": "#027100", "error": "#ffb4ab",
+          "background": "#121414", "on-background": "#e2e2e2"
+        },
+        borderRadius: { "DEFAULT": "0.5rem", "md": "0.75rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+        spacing: { "gutter": "24px", "margin-desktop": "80px", "margin-mobile": "20px", "stack-sm": "1rem", "stack-md": "2rem", "stack-lg": "4rem", "container-max": "1440px" },
+        fontFamily: { "display": ["Hanken Grotesk", "sans-serif"], "body": ["Hanken Grotesk", "sans-serif"], "mono": ["JetBrains Mono", "monospace"] }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #080808; color: #e2e2e2; }
+  html { scroll-behavior: smooth; }
+  .glass-panel { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(0,255,0,0.15); }
+  .text-glow { text-shadow: 0 0 12px rgba(0,255,0,0.55); }
+  .bg-glow { background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(0,255,0,0.10) 0%, rgba(0,0,0,0) 70%); }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  ::selection { background: #00ff00; color: #000; }
+  .agent-cursor::after { content: "_"; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .mockup-grad-1 { background: linear-gradient(135deg, #0c0f0f 0%, #013a00 60%, #00ff00 160%); }
+  .mockup-grad-2 { background: radial-gradient(circle at 30% 20%, rgba(0,255,0,0.35), transparent 45%), linear-gradient(160deg, #1a1c1c, #0c0f0f); }
+  .mockup-grad-3 { background: conic-gradient(from 200deg at 60% 40%, #0c0f0f, #027100, #0c0f0f); }
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .agent-cursor::after { animation: none; }
+  }
+</style>
+</head>
+<body class="font-body text-base antialiased overflow-x-hidden relative">
+
+<div class="fixed top-0 left-0 w-full h-[700px] pointer-events-none z-0 bg-glow opacity-60"></div>
+
+<!-- ===== Top Nav ===== -->
+<header class="fixed top-0 w-full z-50 bg-surface/10 backdrop-blur-xl border-b border-white/10">
+  <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+    <a href="#top" class="flex items-center gap-3 shrink-0">
+      <span class="grid place-items-center w-9 h-9 rounded-md bg-primary-container text-black font-bold text-xl font-display shadow-[0_0_15px_rgba(0,255,0,0.4)]">A</span>
+      <span class="font-display text-2xl font-bold text-primary tracking-tight">Agative</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 font-body text-on-surface-variant">
+      <a class="hover:text-primary-container transition-colors" href="#features">Features</a>
+      <a class="hover:text-primary-container transition-colors" href="#how">How it works</a>
+      <a class="hover:text-primary-container transition-colors" href="#token">Token</a>
+      <a class="hover:text-primary-container transition-colors" href="whitepaper.html">Whitepaper</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <button class="hidden sm:inline-block bg-primary-container text-black font-mono text-sm font-medium px-6 py-3 rounded hover:bg-primary-fixed-dim transition-all active:scale-95 shadow-[0_0_15px_rgba(0,255,0,0.3)] hover:shadow-[0_0_25px_rgba(0,255,0,0.5)]">
+        Launch App
+      </button>
+      <button id="menu-btn" aria-label="Open menu" class="md:hidden grid place-items-center w-10 h-10 rounded border border-white/10 text-primary">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-surface/95 backdrop-blur-xl px-margin-mobile py-4">
+    <nav class="flex flex-col gap-4 font-body text-on-surface-variant">
+      <a class="hover:text-primary-container transition-colors" href="#features">Features</a>
+      <a class="hover:text-primary-container transition-colors" href="#how">How it works</a>
+      <a class="hover:text-primary-container transition-colors" href="#token">Token</a>
+      <a class="hover:text-primary-container transition-colors" href="whitepaper.html">Whitepaper</a>
+      <button class="bg-primary-container text-black font-mono text-sm font-medium px-6 py-3 rounded text-center mt-2">Launch App</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="relative z-10 pt-28 md:pt-32 pb-24">
+
+  <!-- ===== Hero ===== -->
+  <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-10 md:pt-20 mb-24 md:mb-32 grid lg:grid-cols-2 items-center gap-10 lg:gap-12">
+    <div class="flex flex-col gap-6 relative">
+      <div class="absolute -top-20 -left-20 w-64 h-64 bg-primary-container rounded-full blur-[100px] opacity-10 pointer-events-none"></div>
+      <span class="font-mono text-xs uppercase tracking-widest text-primary-container/80 w-fit px-3 py-1.5 rounded-full border border-primary-container/20 bg-primary-container/5">⟡ Autonomous design agent</span>
+      <h1 class="font-display text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-semibold text-primary tracking-tight leading-[1.05]">
+        Your AI design agent for <span class="text-primary-container text-glow">Solana.</span>
+      </h1>
+      <p class="font-body text-lg md:text-xl text-on-surface-variant max-w-xl">
+        Describe your token. Get a full brand kit, logo, and landing page in minutes — designed by an autonomous agent.
+      </p>
+      <div class="glass-panel rounded-xl p-4 mt-2 flex flex-col gap-4">
+        <textarea id="prompt" class="w-full bg-transparent border-none text-primary placeholder:text-on-surface-variant/60 focus:ring-0 resize-none font-mono text-sm h-24 p-1" placeholder="Describe your token or project vibe…  (e.g. A futuristic cyberpunk dog coin named NEON)"></textarea>
+        <div class="flex flex-wrap gap-3 justify-between items-center border-t border-primary-container/15 pt-4">
+          <span class="font-mono text-xs text-primary-container/50 hidden sm:inline-block">Press Enter ↵ to generate</span>
+          <div class="flex gap-3 w-full sm:w-auto">
+            <a href="https://t.me/agativexyz" class="flex-1 sm:flex-none text-center px-5 py-2.5 border border-primary-container text-primary-container font-mono text-sm rounded hover:bg-primary-container/5 transition-colors">Join Telegram</a>
+            <button id="generate" class="flex-1 sm:flex-none justify-center bg-primary-container text-black font-mono text-sm font-medium px-6 py-2.5 rounded hover:bg-primary-fixed-dim transition-all active:scale-95 shadow-[0_0_10px_rgba(0,255,0,0.3)] flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]">bolt</span> Generate
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="glass-panel rounded-xl p-6 min-h-[300px] md:min-h-[320px] font-mono text-sm text-primary-container border-l-4 border-l-primary-container shadow-[0_0_30px_rgba(0,255,0,0.06)]">
+        <div class="flex gap-2 mb-6 border-b border-white/5 pb-3 items-center">
+          <span class="w-3 h-3 rounded-full bg-error"></span>
+          <span class="w-3 h-3 rounded-full bg-on-surface-variant"></span>
+          <span class="w-3 h-3 rounded-full bg-primary-container"></span>
+          <span class="ml-3 text-on-surface-variant text-xs">agative-terminal v2.4</span>
+        </div>
+        <div id="terminal" class="space-y-2.5 leading-relaxed break-words">
+          <div class="opacity-50">&gt; Initializing Agative Core… [OK]</div>
+          <div class="opacity-60">&gt; Connecting to Solana RPC… [OK]</div>
+          <div>&gt; Analyzing brand vibe…</div>
+          <div class="text-on-surface">&gt; Extracting keywords: [cyberpunk, neon, aggressive]</div>
+          <div class="text-primary-container font-medium agent-cursor">&gt; Generating logo concepts… </div>
+        </div>
+      </div>
+      <div class="absolute -bottom-8 -right-6 w-44 h-44 rounded-lg overflow-hidden border border-white/10 shadow-2xl hidden lg:block mockup-grad-2"></div>
+    </div>
+  </section>
+
+  <!-- ===== Trust bar ===== -->
+  <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 md:mb-32">
+    <div class="border-y border-white/5 py-8 flex flex-wrap justify-center gap-12 sm:gap-24 items-center">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-on-surface-variant">terminal</span>
+        <span class="font-mono text-sm text-on-surface-variant tracking-widest">POWERED BY CLAUDE</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary-container">token</span>
+        <span class="font-mono text-sm text-primary-container tracking-widest text-glow">BUILT ON SOLANA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== How it works ===== -->
+  <section id="how" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 md:mb-32 scroll-mt-28">
+    <div class="flex flex-col items-center text-center mb-12 reveal">
+      <span class="font-mono text-xs text-primary-container px-3 py-1 bg-primary-container/10 rounded-full border border-primary-container/30 mb-4">HOW IT WORKS</span>
+      <h2 class="font-display text-4xl md:text-5xl font-semibold text-primary">From prompt to launch in three steps</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-gutter">
+      <div class="glass-panel rounded-xl p-8 flex flex-col gap-4 reveal">
+        <span class="font-mono text-5xl font-bold text-primary-container text-glow">01</span>
+        <h3 class="font-display text-2xl font-semibold text-primary">Describe your project</h3>
+        <p class="text-on-surface-variant">Tell the agent your token name, vibe, and goals in plain language.</p>
+      </div>
+      <div class="glass-panel rounded-xl p-8 flex flex-col gap-4 reveal" style="transition-delay:.08s">
+        <span class="font-mono text-5xl font-bold text-primary-container text-glow">02</span>
+        <h3 class="font-display text-2xl font-semibold text-primary">The agent designs everything</h3>
+        <p class="text-on-surface-variant">Agative generates your logo, brand identity, landing page, and social kit autonomously.</p>
+      </div>
+      <div class="glass-panel rounded-xl p-8 flex flex-col gap-4 reveal" style="transition-delay:.16s">
+        <span class="font-mono text-5xl font-bold text-primary-container text-glow">03</span>
+        <h3 class="font-display text-2xl font-semibold text-primary">Ship &amp; launch on Solana</h3>
+        <p class="text-on-surface-variant">Export production-ready assets and launch your token with a polished brand.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== What the agent builds ===== -->
+  <section id="features" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 md:mb-32 scroll-mt-28">
+    <div class="flex flex-col items-center text-center mb-12 reveal">
+      <span class="font-mono text-xs text-primary-container px-3 py-1 bg-primary-container/10 rounded-full border border-primary-container/30 mb-4">CAPABILITIES</span>
+      <h2 class="font-display text-4xl md:text-5xl font-semibold text-primary">What the agent builds</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+      <div class="glass-panel rounded-xl p-8 flex flex-col gap-3 hover:border-primary-container/40 hover:-translate-y-1 transition-all duration-300 reveal">
+        <span class="material-symbols-outlined text-primary-container text-3xl">palette</span>
+        <h3 class="font-display text-xl font-semibold text-primary">Brand Identity</h3>
+        <p class="text-on-surface-variant text-sm">Color palette, typography, and a consistent visual system.</p>
+      </div>
+      <div class="glass-panel rounded-xl p-8 flex flex-col gap-3 hover:border-primary-container/40 hover:-translate-y-1 transition-all duration-300 reveal" style="transition-delay:.05s">
+        <span class="material-symbols-outlined text-primary-container text-3xl">stars</span>
+        <h3 class="font-display text-xl font-semibold text-primary">Logo &amp; Ticker Art</h3>
+        <p class="text-on-surface-variant text-sm">A clean logo and ticker artwork ready for DEXes and explorers.</p>
+      </div>
+      <div class="glass-panel rounded-xl p-8 flex flex-col gap-3 hover:border-primary-container/40 hover:-translate-y-1 transition-all duration-300 reveal" style="transition-delay:.1s">
+        <span class="material-symbols-outlined text-primary-container text-3xl">web</span>
+        <h3 class="font-display text-xl font-semibold text-primary">Landing Page</h3>
+        <p class="text-on-surface-variant text-sm">A full responsive landing page generated from your prompt.</p>
+      </div>
+      <div class="glass-panel rounded-xl p-8 flex flex-col gap-3 hover:border-primary-container/40 hover:-translate-y-1 transition-all duration-300 reveal">
+        <span class="material-symbols-outlined text-primary-container text-3xl">forum</span>
+        <h3 class="font-display text-xl font-semibold text-primary">Social &amp; Meme Kit</h3>
+        <p class="text-on-surface-variant text-sm">Profile banners, avatars, and meme templates for launch day.</p>
+      </div>
+      <div class="glass-panel rounded-xl p-8 flex flex-col gap-3 hover:border-primary-container/40 hover:-translate-y-1 transition-all duration-300 reveal" style="transition-delay:.05s">
+        <span class="material-symbols-outlined text-primary-container text-3xl">data_object</span>
+        <h3 class="font-display text-xl font-semibold text-primary">Token Metadata</h3>
+        <p class="text-on-surface-variant text-sm">Name, symbol, description, and image formatted for Solana.</p>
+      </div>
+      <div class="glass-panel rounded-xl p-8 flex flex-col gap-3 hover:border-primary-container/40 hover:-translate-y-1 transition-all duration-300 reveal" style="transition-delay:.1s">
+        <span class="material-symbols-outlined text-primary-container text-3xl">deployed_code</span>
+        <h3 class="font-display text-xl font-semibold text-primary">One-click Export</h3>
+        <p class="text-on-surface-variant text-sm">Download everything as a ready-to-deploy package.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Showcase ===== -->
+  <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 md:mb-32">
+    <div class="flex flex-col items-center text-center mb-12 reveal">
+      <span class="font-mono text-xs text-primary-container px-3 py-1 bg-primary-container/10 rounded-full border border-primary-container/30 mb-4">OUTPUTS</span>
+      <h2 class="font-display text-4xl md:text-5xl font-semibold text-primary mb-3">Generated by Agative</h2>
+      <p class="text-on-surface-variant max-w-2xl text-lg">Instant, production-ready assets tailored for the Solana ecosystem.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+      <div class="glass-panel rounded-xl overflow-hidden group reveal">
+        <div class="h-56 relative mockup-grad-1">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent group-hover:from-black/60 transition-colors"></div>
+          <span class="absolute bottom-4 left-4 font-mono text-xs text-primary-container border border-primary-container/30 px-2 py-1 rounded bg-black/50 backdrop-blur">Landing Page</span>
+        </div>
+      </div>
+      <div class="glass-panel rounded-xl overflow-hidden group reveal" style="transition-delay:.06s">
+        <div class="h-56 relative mockup-grad-2">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent group-hover:from-black/60 transition-colors"></div>
+          <span class="absolute bottom-4 left-4 font-mono text-xs text-primary-container border border-primary-container/30 px-2 py-1 rounded bg-black/50 backdrop-blur">Brand Identity</span>
+        </div>
+      </div>
+      <div class="glass-panel rounded-xl overflow-hidden group reveal sm:col-span-2 lg:col-span-1" style="transition-delay:.12s">
+        <div class="h-56 relative mockup-grad-3">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent group-hover:from-black/60 transition-colors"></div>
+          <span class="absolute bottom-4 left-4 font-mono text-xs text-primary-container border border-primary-container/30 px-2 py-1 rounded bg-black/50 backdrop-blur">Logo &amp; Ticker</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== $AGATIVE Token ===== -->
+  <section id="token" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 md:mb-32 scroll-mt-28">
+    <div class="glass-panel rounded-xl p-6 sm:p-8 md:p-14">
+      <div class="flex flex-col items-center text-center mb-12 reveal">
+        <span class="font-mono text-xs text-primary-container px-3 py-1 bg-primary-container/10 rounded-full border border-primary-container/30 mb-4">TOKEN</span>
+        <h2 class="font-display text-5xl md:text-6xl font-semibold text-primary-container text-glow">$AGATIVE</h2>
+        <p class="text-on-surface-variant max-w-2xl text-lg mt-3">The token that powers the agent — credits, access, and governance for the Agative network. Fair launched on Solana via pump.fun.</p>
+      </div>
+
+      <!-- Utility -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-12">
+        <div class="rounded-lg p-6 border border-primary-container/15 bg-surface-container/40 flex flex-col gap-2 hover:border-primary-container/40 transition-colors reveal">
+          <span class="material-symbols-outlined text-primary-container">bolt</span>
+          <h3 class="font-display text-lg font-semibold text-primary">Run the Agent</h3>
+          <p class="text-on-surface-variant text-sm">Spend $AGATIVE credits to generate designs.</p>
+        </div>
+        <div class="rounded-lg p-6 border border-primary-container/15 bg-surface-container/40 flex flex-col gap-2 hover:border-primary-container/40 transition-colors reveal" style="transition-delay:.05s">
+          <span class="material-symbols-outlined text-primary-container">workspace_premium</span>
+          <h3 class="font-display text-lg font-semibold text-primary">Premium Access</h3>
+          <p class="text-on-surface-variant text-sm">Unlock advanced models and unlimited exports.</p>
+        </div>
+        <div class="rounded-lg p-6 border border-primary-container/15 bg-surface-container/40 flex flex-col gap-2 hover:border-primary-container/40 transition-colors reveal" style="transition-delay:.1s">
+          <span class="material-symbols-outlined text-primary-container">how_to_vote</span>
+          <h3 class="font-display text-lg font-semibold text-primary">Governance</h3>
+          <p class="text-on-surface-variant text-sm">Vote on new agent capabilities and roadmap.</p>
+        </div>
+        <div class="rounded-lg p-6 border border-primary-container/15 bg-surface-container/40 flex flex-col gap-2 hover:border-primary-container/40 transition-colors reveal" style="transition-delay:.15s">
+          <span class="material-symbols-outlined text-primary-container">local_fire_department</span>
+          <h3 class="font-display text-lg font-semibold text-primary">Buyback &amp; Burn</h3>
+          <p class="text-on-surface-variant text-sm">Agent revenue buys back and burns supply.</p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <!-- Supply & distribution -->
+        <div class="flex flex-col gap-6">
+          <div class="flex flex-wrap gap-x-10 gap-y-4">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-widest text-on-surface-variant mb-1">Total supply</div>
+              <div class="font-display text-3xl font-semibold text-primary">1,000,000,000</div>
+            </div>
+            <div>
+              <div class="font-mono text-xs uppercase tracking-widest text-on-surface-variant mb-1">Network</div>
+              <div class="font-display text-3xl font-semibold text-primary">Solana <span class="text-on-surface-variant text-xl">(SPL)</span></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-4">
+            <h3 class="font-mono text-sm uppercase tracking-widest text-on-surface-variant">Distribution</h3>
+            <div>
+              <div class="flex justify-between font-mono text-sm mb-1"><span class="text-primary">Fair launch (pump.fun)</span><span class="text-primary-container">90%</span></div>
+              <div class="h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full rounded-full bg-primary-container" style="width:90%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between font-mono text-sm mb-1"><span class="text-primary">Treasury &amp; development</span><span class="text-primary-container">7%</span></div>
+              <div class="h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full rounded-full bg-primary-container/70" style="width:7%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between font-mono text-sm mb-1"><span class="text-primary">Community rewards</span><span class="text-primary-container">3%</span></div>
+              <div class="h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full rounded-full bg-primary-container/40" style="width:3%"></div></div>
+            </div>
+            <p class="font-mono text-[11px] text-on-surface-variant/60 mt-1">No presale · no private round · liquidity locked at bonding-curve completion.</p>
+          </div>
+        </div>
+
+        <!-- Contract + buy -->
+        <div class="flex flex-col gap-4">
+          <h3 class="font-mono text-sm uppercase tracking-widest text-on-surface-variant">Contract address</h3>
+          <div class="flex items-center gap-3 rounded-lg border border-primary-container/20 bg-surface-container-lowest p-4">
+            <code id="ca" class="font-mono text-sm text-primary-container truncate flex-1">TBA</code>
+            <button id="copy-ca" class="shrink-0 grid place-items-center w-9 h-9 rounded bg-primary-container/10 hover:bg-primary-container/20 text-primary-container transition-colors" title="Copy address" aria-label="Copy contract address">
+              <span class="material-symbols-outlined text-[18px]">content_copy</span>
+            </button>
+          </div>
+          <a href="https://pump.fun/coin/TBA" target="_blank" rel="noopener" class="bg-primary-container text-black font-mono text-sm font-medium px-6 py-3.5 rounded text-center hover:bg-primary-fixed-dim transition-all active:scale-95 shadow-[0_0_15px_rgba(0,255,0,0.3)] hover:shadow-[0_0_25px_rgba(0,255,0,0.5)] flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">trending_up</span> Buy $AGATIVE
+          </a>
+          <p class="font-mono text-[11px] text-on-surface-variant/60">Contract address goes live at launch. Always verify on the official channels before buying.</p>
+          <a href="whitepaper.html#tokenomics" class="font-mono text-sm text-primary-container hover:underline underline-offset-4 flex items-center gap-1 mt-1">Read full tokenomics <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Final CTA ===== -->
+  <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="relative rounded-xl overflow-hidden glass-panel p-8 sm:p-10 md:p-20 text-center flex flex-col items-center gap-6 reveal">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-primary-container rounded-full blur-[120px] opacity-10 pointer-events-none"></div>
+      <h2 class="font-display text-4xl md:text-6xl font-semibold text-primary tracking-tight max-w-3xl leading-tight relative">
+        Launch your project with an <span class="text-primary-container text-glow">AI agent.</span>
+      </h2>
+      <p class="text-on-surface-variant text-lg max-w-xl relative">Describe it once. Agative designs the rest — and ships it on Solana.</p>
+      <button class="relative bg-primary-container text-black font-mono text-sm font-medium px-10 py-4 rounded hover:bg-primary-fixed-dim transition-all active:scale-95 shadow-[0_0_20px_rgba(0,255,0,0.4)] hover:shadow-[0_0_30px_rgba(0,255,0,0.6)]">
+        Launch App
+      </button>
+      <div class="flex flex-wrap justify-center gap-x-6 gap-y-3 mt-2 font-mono text-sm relative">
+        <a href="https://x.com/agativexyz" target="_blank" rel="noopener" class="flex items-center gap-2 text-on-surface-variant hover:text-primary-container transition-colors"><span class="material-symbols-outlined text-[18px]">tag</span>@agativexyz</a>
+        <a href="https://t.me/agativexyz" target="_blank" rel="noopener" class="flex items-center gap-2 text-on-surface-variant hover:text-primary-container transition-colors"><span class="material-symbols-outlined text-[18px]">send</span>Telegram</a>
+        <a href="https://github.com/agativexyz" target="_blank" rel="noopener" class="flex items-center gap-2 text-on-surface-variant hover:text-primary-container transition-colors"><span class="material-symbols-outlined text-[18px]">code</span>GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="bg-surface-dim w-full border-t border-outline-variant/30 relative z-10">
+  <div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-12 gap-6 max-w-container-max mx-auto">
+    <div class="flex flex-col gap-2 items-center md:items-start text-center md:text-left">
+      <div class="flex items-center gap-2">
+        <span class="grid place-items-center w-7 h-7 rounded bg-primary-container text-black font-bold font-display">A</span>
+        <span class="font-display text-xl text-primary font-bold">Agative</span>
+      </div>
+      <span class="font-mono text-xs text-on-surface-variant">© 2026 Agative — AI design agent for Solana.</span>
+    </div>
+    <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-sm">
+      <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="https://x.com/agativexyz" target="_blank" rel="noopener">X (@agativexyz)</a>
+      <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="https://t.me/agativexyz" target="_blank" rel="noopener">Telegram</a>
+      <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="https://github.com/agativexyz" target="_blank" rel="noopener">GitHub</a>
+      <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="whitepaper.html">Whitepaper</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  (function () {
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+  })();
+
+  // Live agent terminal: rotate streaming log lines
+  (function () {
+    const term = document.getElementById('terminal');
+    if (!term || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const lines = [
+      "> Synthesizing color palette…", "> Rendering landing page…",
+      "> Writing token metadata…", "> Composing social kit…",
+      "> Optimizing ticker art…", "> Packaging export bundle…", "> Done in 47s ✓"
+    ];
+    let i = 0;
+    setInterval(() => {
+      const cursor = term.querySelector('.agent-cursor');
+      if (cursor) cursor.classList.remove('agent-cursor');
+      const el = document.createElement('div');
+      el.className = 'text-primary-container font-medium agent-cursor';
+      el.textContent = lines[i % lines.length];
+      term.appendChild(el);
+      if (term.children.length > 6) term.removeChild(term.firstChild);
+      i++;
+    }, 2200);
+  })();
+
+  // Copy contract address
+  (function () {
+    const btn = document.getElementById('copy-ca');
+    const ca = document.getElementById('ca');
+    if (!btn || !ca) return;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(ca.textContent.trim());
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const prev = icon.textContent;
+        icon.textContent = 'check';
+        setTimeout(() => { icon.textContent = prev; }, 1500);
+      } catch (e) {}
+    });
+  })();
+
+  // Prompt demo (no backend yet)
+  (function () {
+    const prompt = document.getElementById('prompt');
+    const gen = document.getElementById('generate');
+    function fire() {
+      const term = document.getElementById('terminal');
+      if (!term || !prompt.value.trim()) return;
+      const el = document.createElement('div');
+      el.className = 'text-on-surface';
+      el.textContent = '> Received prompt: "' + prompt.value.trim().slice(0, 48) + '"';
+      term.appendChild(el);
+      if (term.children.length > 6) term.removeChild(term.firstChild);
+    }
+    if (prompt) prompt.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); fire(); }
+    });
+    if (gen) gen.addEventListener('click', fire);
+  })();
+
+  // Scroll reveal
+  (function () {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(e => io.observe(e));
+  })();
+</script>
+</body>
+</html>
